@@ -13,9 +13,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <!-- Meta description con CTA y ubicación -->
   <meta
     name="description"
-    content="Curso de Autoelevador profesional con certificado. Capacitación para operadores, manejo seguro, práctica con equipos y carnet habilitante. Inscribite en Crecer Instituto."
+    content="Curso de Autoelevador con certificado en [CIUDAD/PROVINCIA]. Capacitación práctica, manejo seguro y carnet habilitante. Cupos limitados: ¡inscribite hoy en Crecer Instituto!"
   >
 
   <meta
@@ -26,11 +27,14 @@
   <meta name="author" content="Instituto Crecer">
   <meta name="theme-color" content="#148bd2">
 
+  <!-- Open Graph completo (agregado og:image y og:url) -->
   <meta property="og:title" content="Instituto Crecer | Operador de Autoelevador">
   <meta property="og:description" content="Capacitación práctica con certificación para dar tu próximo paso laboral.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Crecer Instituto">
   <meta property="og:locale" content="es_AR">
+  <meta property="og:image" content="https://crecerinstituto.com.ar/assets/img/og-autoelevador.jpg"> <!-- imagen 1200x630px -->
+  <meta property="og:url" content="https://crecerinstituto.com.ar/">
 
   <title>Curso de Autoelevador con Certificado | Crecer Instituto</title>
 
@@ -42,11 +46,13 @@
   >
 
   <link rel="icon" type="image/png" href="assets/img/logo.PNG">
+  <link rel="canonical" href="https://crecerinstituto.com.ar/"> <!-- evita contenido duplicado -->
   <link rel="stylesheet" href="styles.css">
 
   <script src="https://unpkg.com/lucide@latest" defer></script>
   <script src="app.js" defer></script>
 
+  <!-- Schema Course ampliado: precio, modalidad, instancias, ubicación -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -56,12 +62,62 @@
     "provider": {
       "@type": "Organization",
       "name": "Crecer Instituto",
-      "url": "https://crecerinstituto.com.ar"
+      "url": "https://crecerinstituto.com.ar",
+      "sameAs": [
+        "https://www.instagram.com/crecerinstituto",
+        "https://www.facebook.com/crecerinstituto"
+      ]
+    },
+    "hasCourseInstance": [
+      {
+        "@type": "CourseInstance",
+        "courseMode": "Presencial",
+        "startDate": "2026-XX-XX",
+        "endDate": "2026-XX-XX",
+        "location": {
+          "@type": "Place",
+          "name": "Crecer Instituto",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "[CALLE Y NÚMERO]",
+            "addressLocality": "[CIUDAD]",
+            "addressRegion": "[PROVINCIA]",
+            "postalCode": "[CP]",
+            "addressCountry": "AR"
+          }
+        }
+      }
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "[PRECIO]",
+      "priceCurrency": "ARS",
+      "availability": "https://schema.org/InStock",
+      "url": "https://crecerinstituto.com.ar/"
     }
   }
   </script>
-</head>
 
+  <!-- Schema LocalBusiness: solo si tienen sede física -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Crecer Instituto",
+    "image": "https://crecerinstituto.com.ar/assets/img/logo.PNG",
+    "telephone": "[TELÉFONO]",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "[CALLE Y NÚMERO]",
+      "addressLocality": "[CIUDAD]",
+      "addressRegion": "[PROVINCIA]",
+      "postalCode": "[CP]",
+      "addressCountry": "AR"
+    },
+    "openingHours": "Mo-Fr 09:00-18:00"
+  }
+  </script>
+</head>
 <body>
 
   <!-- Barra de progreso de lectura -->

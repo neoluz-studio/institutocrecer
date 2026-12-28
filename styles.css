@@ -278,7 +278,7 @@ button {
 }
 
 .site-header.header-hidden {
-  transform: translateY(-100%);
+  transform: none;
 }
 
 /* Barra de progreso de lectura (JS asigna --scroll de 0 a 100) */
