@@ -129,47 +129,26 @@ function initializeFaq() {
 
   items.forEach((item) => {
     const button = item.querySelector(".faq-button");
-    const answer = item.querySelector(".faq-answer");
 
-    if (!button || !answer) return;
+    if (!button) return;
 
     button.addEventListener("click", () => {
       const willOpen = !item.classList.contains("open");
 
       items.forEach((otherItem) => {
-        const otherButton =
-          otherItem.querySelector(".faq-button");
-
-        const otherAnswer =
-          otherItem.querySelector(".faq-answer");
-
         otherItem.classList.remove("open");
-
-        otherButton?.setAttribute(
-          "aria-expanded",
-          "false"
-        );
-
-        if (otherAnswer) {
-          otherAnswer.style.maxHeight = "0px";
-        }
+        otherItem
+          .querySelector(".faq-button")
+          ?.setAttribute("aria-expanded", "false");
       });
 
       if (willOpen) {
         item.classList.add("open");
-
-        button.setAttribute(
-          "aria-expanded",
-          "true"
-        );
-
-        answer.style.maxHeight =
-          `${answer.scrollHeight}px`;
+        button.setAttribute("aria-expanded", "true");
       }
     });
   });
 }
-
 function initializeRevealAnimations() {
   const elements = document.querySelectorAll(
     ".reveal, .reveal-left, .reveal-right"
