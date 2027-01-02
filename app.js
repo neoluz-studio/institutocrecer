@@ -191,30 +191,13 @@ function initializeCurrentYear() {
   }
 }
 
-function initializeForkliftAnimation() {
+function initializeCardLiftAnimation() {
   const inner = document.getElementById("training-agenda-inner");
 
   if (!inner) return;
 
-  const TOTAL_ANIMATION_TIME = 10200; // ms — dura todo el recorrido + el fade out
-  const IDLE_PAUSE = 5000;            // ms — cuánto espera antes de volver a aparecer
-
-  function playCycle() {
-    inner.classList.add("is-running");
-
-    setTimeout(() => {
-      inner.classList.remove("is-running");
-
-      // Forzar "reflow" para que el navegador permita reiniciar
-      // la misma animación la próxima vez que se agregue la clase
-      void inner.offsetWidth;
-
-      setTimeout(playCycle, IDLE_PAUSE);
-    }, TOTAL_ANIMATION_TIME);
-  }
-
   if (!("IntersectionObserver" in window)) {
-    playCycle();
+    inner.classList.add("is-running");
     return;
   }
 
@@ -222,7 +205,7 @@ function initializeForkliftAnimation() {
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          playCycle();
+          inner.classList.add("is-running");
           observer.unobserve(entry.target);
         }
       });
@@ -239,7 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initializeMobileMenu();
   initializeFaq();
   initializeRevealAnimations();
-  initializeForkliftAnimation(); // ← nuevo
+  initializeCardLiftAnimation(); // ← reemplaza a initializeForkliftAnimation
   initializeCurrentYear();
   initializeIcons();
 });
