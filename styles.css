@@ -1943,7 +1943,7 @@ button {
 }
 
 .status-soon {
-  color: #a36a08;
+  color: #d49902;
   background: #fff1ce;
 }
 
@@ -2770,5 +2770,111 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .carousel-3d-track {
     animation: none;
+  }
+}
+/* ================= AGENDA 2027 · BIENVENIDA ================= */
+
+.training-agenda-2027 {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 18px;
+}
+
+.forklift-2027-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 241, 206, .45);
+  border-radius: 999px;
+  background: rgba(255, 241, 206, .14);
+  color: #ffe9ac;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.forklift-2027-badge svg,
+.forklift-2027-badge i {
+  width: 15px;
+  height: 15px;
+  color: #ffd76b;
+}
+
+/* Tarjetas un poco menos cuadradas + leve desnivel tipo "camino" */
+.training-date-card {
+  border-radius: 28px;
+}
+
+@media (min-width: 1025px) {
+  .training-dates-grid > .training-date-card:nth-child(even) {
+    margin-top: 20px;
+  }
+}
+
+/* Sello de fecha confirmada */
+.training-date-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  color: #a36a08;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .04em;
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.training-date-stamp svg,
+.training-date-stamp i {
+  width: 13px;
+  height: 13px;
+}
+
+/* ================= TARJETAS CONFIRMADAS · SE LEVANTAN AL ENTRAR EN PANTALLA ================= */
+
+.training-date-card[data-confirmed="true"] .training-date-stamp {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.training-agenda-inner.is-running .training-date-card[data-confirmed="true"]:nth-of-type(2) {
+  animation: cardLifted .8s var(--ease-out) .3s both;
+}
+.training-agenda-inner.is-running .training-date-card[data-confirmed="true"]:nth-of-type(2) .training-date-stamp {
+  animation: stampIn .5s ease .7s forwards;
+}
+
+.training-agenda-inner.is-running .training-date-card[data-confirmed="true"]:nth-of-type(3) {
+  animation: cardLifted .8s var(--ease-out) 1.1s both;
+}
+.training-agenda-inner.is-running .training-date-card[data-confirmed="true"]:nth-of-type(3) .training-date-stamp {
+  animation: stampIn .5s ease 1.5s forwards;
+}
+
+.training-agenda-inner.is-running .training-date-card[data-confirmed="true"]:nth-of-type(4) {
+  animation: cardLifted .8s var(--ease-out) 1.9s both;
+}
+.training-agenda-inner.is-running .training-date-card[data-confirmed="true"]:nth-of-type(4) .training-date-stamp {
+  animation: stampIn .5s ease 2.3s forwards;
+}
+
+@keyframes cardLifted {
+  0%   { transform: translateY(0) rotate(0deg); }
+  35%  { transform: translateY(-14px) rotate(-1.2deg); box-shadow: 0 30px 60px rgba(8, 70, 108, .26); }
+  60%  { transform: translateY(-14px) rotate(-1.2deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes stampIn {
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .training-date-stamp {
+    opacity: 1;
+    transform: none;
   }
 }
